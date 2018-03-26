@@ -20,3 +20,17 @@
 1. Chatbot 의 이름과 종류 그리고 설명 
 2. Chatbot 이벤트 입력에 따른 Response 저장
 2. Chatbot 이 할 수 있는 메뉴 설정과 그 메뉴의 시나리오
+
+## 설정한 챗봇 동작 시나리오
+1. 챗봇을 OPEN 한다 -> 정해진 대사 및 이미지를 전달한다.
+2. 챗봇에 메뉴 선택을 한다 or 챗봇에 메시지를 보낸다
+   * 챗봇에 메뉴 선택 -> 메뉴에서 정해진 대사 및 이미지 및 버튼 또는 카드를 전달한다.
+   * 챗봇에 메시지 전송 -> 정해놓은 패턴 매칭에 도입되는 지 판단하고 없으면 Default Message를 전달한다.
+  
+3. 메뉴 선택 -> Client는 Server에 전달한 Local Menu Value를 내려준 Menu Value로 업데이트 
+   메뉴 선택 후 -> 정해진 매뉴얼대로 Response를 내려보내고 Input에 따른 Response를 내려보낸다.
+
+4. 메뉴 종료 -> Action 중 Close Action 을 Response 받으면 메시지 출력 후 Menu 값을 Default로 Update
+
+if List일 경우 선택지에 따라 Button , Card List일 경우 List를 보내면 됨
+버튼이든 카드든 선택을 해서 오면 그 해당 매칭되는 Action을 내려보내면 됨.
